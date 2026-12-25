@@ -1,0 +1,60 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz (integer divisor of Gazebo 1000 Hz physics)
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    mecanum_drive_controller:
+      type: mecanum_drive_controller/MecanumDriveController
+
+    lift_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    pod_drive_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+mecanum_drive_controller:
+  ros__parameters:
+    reference_timeout: 0.5
+
+    front_left_wheel_command_joint_name: "fleft_wheel"
+    front_right_wheel_command_joint_name: "frightwheel"
+    rear_left_wheel_command_joint_name: "bleft_wheel"
+    rear_right_wheel_command_joint_name: "bright_wheel"
+
+    kinematics:
+      base_frame_offset:
+        x: 0.0
+        y: 0.0
+        theta: 0.0
+      wheels_radius: 0.04804
+      # lx (0.20373) + ly (0.25050) = 0.45423 m (from Assem1_v2_With_Pods.SLDASM)
+      sum_of_robot_center_projection_on_X_Y_axis: 0.45423
+
+    base_frame_id: "base_footprint"
+    odom_frame_id: "odom"
+    enable_odom_tf: true  # Disabled in Level 3 when robot_localization EKF owns odom -> base_footprint
+
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+
+lift_position_controller:
+  ros__parameters:
+    joints:
+      - front
+      - back
+      - mf_pod_lift
+      - mr_pod_lift
+
+pod_drive_controller:
+  ros__parameters:
+    joints:
+      - mf_left_front_wheel
+      - mf_left_rear_wheel
+      - mf_right_front_wheel
+      - mf_right_rear_wheel
+      - mr_left_front_wheel
+      - mr_left_rear_wheel
+      - mr_right_front_wheel
+      - mr_right_rear_wheel

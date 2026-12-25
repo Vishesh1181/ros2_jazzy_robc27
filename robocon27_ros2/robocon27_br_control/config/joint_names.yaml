@@ -1,0 +1,1 @@
+controller_joint_names: ['front', 'fleft_wheel', 'frightwheel', 'back', 'bleft_wheel', 'bright_wheel', 'mf_pod_lift', 'mf_left_front_wheel', 'mf_left_rear_wheel', 'mf_right_front_wheel', 'mf_right_rear_wheel', 'mr_pod_lift', 'mr_left_front_wheel', 'mr_left_rear_wheel', 'mr_right_front_wheel', 'mr_right_rear_wheel']

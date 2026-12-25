@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Robocon 2027 Builder Robot URDF (Assem1_v2_With_Pods.SLDASM)
+     ROS 2 Jazzy + Gazebo Harmonic (gz_ros2_control)
+     Coordinate convention: +X Forward, +Y Left, +Z Up
+     Prismatic lift convention: axis="0 0 1" (+Z moves link UP, -Z moves link DOWN).
+     Pod lift home (0.0): mf_pod_link & mr_pod_link retracted +35 mm above ground
+       while all 4 Mecanum wheels sit flush on Z = 0.0. -->
+<robot name="robocon2027_urdf_v1_1" xmlns:gz="http://gazebosim.org/schema">
+
+  <!-- Dummy root link (no inertia required by KDL / robot_state_publisher) -->
+  <link name="base_footprint" />
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0.242515" rpy="0 0 0" />
+    <parent link="base_footprint" />
+    <child link="base_link" />
+  </joint>
+
+  <!-- ==================== MAIN CHASSIS (650x650 FRAME + GANTRIES + HOLDERS + UPPER ENCODERS) ==================== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.000341 0.000618 -0.003331" rpy="0 0 0" />
+      <mass value="3.235300" />
+      <inertia ixx="0.201185" ixy="0.0004156" ixz="-5.53583e-06" iyy="0.151637" iyz="-8.70244e-06" izz="0.34533" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="chassis_grey">
+        <color rgba="0.45 0.48 0.52 1" />
+      </material>
+    </visual>
+    <!-- Primitive box collisions for fast 1000 Hz Gazebo physics -->
+    <collision>
+      <origin xyz="0 0 -0.0305" rpy="0 0 0" />
+      <geometry>
+        <box size="0.664 0.656 0.101" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.1265" rpy="0 0 0" />
+      <geometry>
+        <box size="0.520 0.160 0.213" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== FRONT & BACK MECANUM LIFT BOGIES ==================== -->
+  <link name="front_link">
+    <inertial>
+      <origin xyz="0.021328 0.000398 -0.093747" rpy="0 0 0" />
+      <mass value="0.923140" />
+      <inertia ixx="0.0667532" ixy="2.41389e-07" ixz="-0.000921682" iyy="0.0227722" iyz="0.000242204" izz="0.0449718" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/front_link.STL" />
+      </geometry>
+      <material name="lift_silver">
+        <color rgba="0.78 0.80 0.84 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.065" rpy="0 0 0" />
+      <geometry>
+        <box size="0.060 0.680 0.190" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front" type="prismatic">
+    <origin xyz="0.203730 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="front_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.18" upper="0.18" effort="300" velocity="0.5" />
+    <dynamics damping="2.0" friction="0.5" />
+  </joint>
+  <link name="fleft_wheel_link">
+    <inertial>
+      <origin xyz="0.000021 0.000834 -0.000004" rpy="0 0 0" />
+      <mass value="0.212080" />
+      <inertia ixx="5.2993e-05" ixy="0.0" ixz="0.0" iyy="7.5135e-05" iyz="0.0" izz="5.2993e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/fleft_wheel_link.STL" />
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.22 0.24 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.04804" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fleft_wheel" type="continuous">
+    <origin xyz="0.000000 0.250500 -0.194475" rpy="0 0 0" />
+    <parent link="front_link" />
+    <child link="fleft_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="20" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+  <link name="fright_wheel_link">
+    <inertial>
+      <origin xyz="0.000021 -0.000834 0.000004" rpy="0 0 0" />
+      <mass value="0.212080" />
+      <inertia ixx="5.2993e-05" ixy="0.0" ixz="0.0" iyy="7.5135e-05" iyz="0.0" izz="5.2993e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/fright_wheel_link.STL" />
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.22 0.24 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.04804" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="frightwheel" type="continuous">
+    <origin xyz="0.000000 -0.250500 -0.194475" rpy="0 0 0" />
+    <parent link="front_link" />
+    <child link="fright_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="20" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+
+  <link name="back_Link">
+    <inertial>
+      <origin xyz="-0.021327 -0.000644 -0.093747" rpy="0 0 0" />
+      <mass value="0.923140" />
+      <inertia ixx="0.066753" ixy="4.48963e-06" ixz="0.000923625" iyy="0.0227722" iyz="-0.000257881" izz="0.0449716" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/back_Link.STL" />
+      </geometry>
+      <material name="lift_silver">
+        <color rgba="0.78 0.80 0.84 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.065" rpy="0 0 0" />
+      <geometry>
+        <box size="0.060 0.680 0.190" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="back" type="prismatic">
+    <origin xyz="-0.203730 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="back_Link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.18" upper="0.18" effort="300" velocity="0.5" />
+    <dynamics damping="2.0" friction="0.5" />
+  </joint>
+  <link name="bleft_wheel_link">
+    <inertial>
+      <origin xyz="-0.000021 0.000834 0.000004" rpy="0 0 0" />
+      <mass value="0.212080" />
+      <inertia ixx="5.2993e-05" ixy="0.0" ixz="0.0" iyy="7.5135e-05" iyz="0.0" izz="5.2993e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/bleft_wheel_link.STL" />
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.22 0.24 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.04804" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bleft_wheel" type="continuous">
+    <origin xyz="0.000000 0.250500 -0.194475" rpy="0 0 0" />
+    <parent link="back_Link" />
+    <child link="bleft_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="20" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+  <link name="bright_wheel_link">
+    <inertial>
+      <origin xyz="-0.000021 -0.000834 -0.000004" rpy="0 0 0" />
+      <mass value="0.212080" />
+      <inertia ixx="5.2993e-05" ixy="0.0" ixz="0.0" iyy="7.5135e-05" iyz="0.0" izz="5.2993e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/bright_wheel_link.STL" />
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.22 0.24 0.26 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.04804" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bright_wheel" type="continuous">
+    <origin xyz="0.000000 -0.250500 -0.194475" rpy="0 0 0" />
+    <parent link="back_Link" />
+    <child link="bright_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="20" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+
+  <!-- ==================== MIDDLE-FRONT (MF) & MIDDLE-REAR (MR) TRACTION POD LIFTS ==================== -->
+  <link name="mf_pod_link">
+    <inertial>
+      <origin xyz="0.002025 -0.000034 -0.150150" rpy="0 0 0" />
+      <mass value="1.168720" />
+      <inertia ixx="0.06465" ixy="-1.35407e-05" ixz="-0.000362097" iyy="0.0253965" iyz="0.000235512" izz="0.0397151" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mf_pod_link.STL" />
+      </geometry>
+      <material name="pod_blue">
+        <color rgba="0.22 0.45 0.82 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.080" rpy="0 0 0" />
+      <geometry>
+        <box size="0.050 0.600 0.220" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mf_pod_lift" type="prismatic">
+    <origin xyz="0.079980 0.000000 0.089993" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="mf_pod_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.19" upper="0.02" effort="350" velocity="0.5" />
+    <dynamics damping="2.0" friction="0.5" />
+  </joint>
+  <link name="mf_left_front_wheel_link">
+    <inertial>
+      <origin xyz="0.000019 0.001000 -0.000013" rpy="0 0 0" />
+      <mass value="0.159140" />
+      <inertia ixx="0.00010987" ixy="0.0" ixz="8.47033e-22" iyy="8.696e-05" iyz="0.0" izz="0.00010987" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mf_left_front_wheel_link.STL" />
+      </geometry>
+      <material name="pod_tire_orange">
+        <color rgba="0.85 0.45 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.03398" length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mf_left_front_wheel" type="continuous">
+    <origin xyz="0.038000 0.145000 -0.263527" rpy="0 0 0" />
+    <parent link="mf_pod_link" />
+    <child link="mf_left_front_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="25" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+  <link name="mf_left_rear_wheel_link">
+    <inertial>
+      <origin xyz="0.000019 0.001000 0.000013" rpy="0 0 0" />
+      <mass value="0.159140" />
+      <inertia ixx="0.00010987" ixy="0.0" ixz="-8.47033e-22" iyy="8.696e-05" iyz="0.0" izz="0.00010987" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mf_left_rear_wheel_link.STL" />
+      </geometry>
+      <material name="pod_tire_orange">
+        <color rgba="0.85 0.45 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.03398" length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mf_left_rear_wheel" type="continuous">
+    <origin xyz="-0.038000 0.145000 -0.263552" rpy="0 0 0" />
+    <parent link="mf_pod_link" />
+    <child link="mf_left_rear_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="25" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+  <link name="mf_right_front_wheel_link">
+    <inertial>
+      <origin xyz="-0.000019 -0.001000 0.000013" rpy="0 0 0" />
+      <mass value="0.159140" />
+      <inertia ixx="0.00010987" ixy="0.0" ixz="8.47033e-22" iyy="8.696e-05" iyz="0.0" izz="0.00010987" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mf_right_front_wheel_link.STL" />
+      </geometry>
+      <material name="pod_tire_orange">
+        <color rgba="0.85 0.45 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.03398" length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mf_right_front_wheel" type="continuous">
+    <origin xyz="0.038039 -0.145001 -0.263552" rpy="0 0 0" />
+    <parent link="mf_pod_link" />
+    <child link="mf_right_front_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="25" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+  <link name="mf_right_rear_wheel_link">
+    <inertial>
+      <origin xyz="-0.000019 -0.001000 -0.000013" rpy="0 0 0" />
+      <mass value="0.159140" />
+      <inertia ixx="0.00010987" ixy="0.0" ixz="-8.47033e-22" iyy="8.696e-05" iyz="0.0" izz="0.00010987" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mf_right_rear_wheel_link.STL" />
+      </geometry>
+      <material name="pod_tire_orange">
+        <color rgba="0.85 0.45 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.03398" length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mf_right_rear_wheel" type="continuous">
+    <origin xyz="-0.037961 -0.145001 -0.263527" rpy="0 0 0" />
+    <parent link="mf_pod_link" />
+    <child link="mf_right_rear_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="25" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+
+  <link name="mr_pod_link">
+    <inertial>
+      <origin xyz="-0.001988 -0.000034 -0.150150" rpy="0 0 0" />
+      <mass value="1.168720" />
+      <inertia ixx="0.06465" ixy="-1.33793e-05" ixz="0.000362066" iyy="0.0253965" iyz="-0.000238668" izz="0.0397151" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mr_pod_link.STL" />
+      </geometry>
+      <material name="pod_blue">
+        <color rgba="0.22 0.45 0.82 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.080" rpy="0 0 0" />
+      <geometry>
+        <box size="0.050 0.600 0.220" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mr_pod_lift" type="prismatic">
+    <origin xyz="-0.080020 0.000000 0.089993" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="mr_pod_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.19" upper="0.02" effort="350" velocity="0.5" />
+    <dynamics damping="2.0" friction="0.5" />
+  </joint>
+  <link name="mr_left_front_wheel_link">
+    <inertial>
+      <origin xyz="0.000019 0.001000 -0.000013" rpy="0 0 0" />
+      <mass value="0.159140" />
+      <inertia ixx="0.00010987" ixy="0.0" ixz="8.47033e-22" iyy="8.696e-05" iyz="0.0" izz="0.00010987" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mr_left_front_wheel_link.STL" />
+      </geometry>
+      <material name="pod_tire_orange">
+        <color rgba="0.85 0.45 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.03398" length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mr_left_front_wheel" type="continuous">
+    <origin xyz="0.038000 0.145000 -0.263527" rpy="0 0 0" />
+    <parent link="mr_pod_link" />
+    <child link="mr_left_front_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="25" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+  <link name="mr_left_rear_wheel_link">
+    <inertial>
+      <origin xyz="0.000019 0.001000 0.000013" rpy="0 0 0" />
+      <mass value="0.159140" />
+      <inertia ixx="0.00010987" ixy="0.0" ixz="-8.47033e-22" iyy="8.696e-05" iyz="0.0" izz="0.00010987" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mr_left_rear_wheel_link.STL" />
+      </geometry>
+      <material name="pod_tire_orange">
+        <color rgba="0.85 0.45 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.03398" length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mr_left_rear_wheel" type="continuous">
+    <origin xyz="-0.038000 0.145000 -0.263552" rpy="0 0 0" />
+    <parent link="mr_pod_link" />
+    <child link="mr_left_rear_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="25" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+  <link name="mr_right_front_wheel_link">
+    <inertial>
+      <origin xyz="-0.000019 -0.001000 0.000013" rpy="0 0 0" />
+      <mass value="0.159140" />
+      <inertia ixx="0.00010987" ixy="0.0" ixz="8.47033e-22" iyy="8.696e-05" iyz="0.0" izz="0.00010987" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mr_right_front_wheel_link.STL" />
+      </geometry>
+      <material name="pod_tire_orange">
+        <color rgba="0.85 0.45 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.03398" length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mr_right_front_wheel" type="continuous">
+    <origin xyz="0.038039 -0.145001 -0.263552" rpy="0 0 0" />
+    <parent link="mr_pod_link" />
+    <child link="mr_right_front_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="25" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+  <link name="mr_right_rear_wheel_link">
+    <inertial>
+      <origin xyz="-0.000019 -0.001000 -0.000013" rpy="0 0 0" />
+      <mass value="0.159140" />
+      <inertia ixx="0.00010987" ixy="0.0" ixz="-8.47033e-22" iyy="8.696e-05" iyz="0.0" izz="0.00010987" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robocon27_br_description/meshes/mr_right_rear_wheel_link.STL" />
+      </geometry>
+      <material name="pod_tire_orange">
+        <color rgba="0.85 0.45 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.03398" length="0.038" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mr_right_rear_wheel" type="continuous">
+    <origin xyz="-0.037961 -0.145001 -0.263527" rpy="0 0 0" />
+    <parent link="mr_pod_link" />
+    <child link="mr_right_rear_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="15" velocity="25" />
+    <dynamics damping="0.08" friction="0.05" />
+  </joint>
+
+  <!-- ==================== GAZEBO MECANUM WHEEL FRICTION ==================== -->
+  <gazebo reference="fleft_wheel_link">
+    <collision><surface><friction><ode>
+      <mu>1.0</mu><mu2>0.0</mu2><fdir1 gz:expressed_in="base_link">1 -1 0</fdir1>
+    </ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="fright_wheel_link">
+    <collision><surface><friction><ode>
+      <mu>1.0</mu><mu2>0.0</mu2><fdir1 gz:expressed_in="base_link">1 1 0</fdir1>
+    </ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="bleft_wheel_link">
+    <collision><surface><friction><ode>
+      <mu>1.0</mu><mu2>0.0</mu2><fdir1 gz:expressed_in="base_link">1 1 0</fdir1>
+    </ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="bright_wheel_link">
+    <collision><surface><friction><ode>
+      <mu>1.0</mu><mu2>0.0</mu2><fdir1 gz:expressed_in="base_link">1 -1 0</fdir1>
+    </ode></friction></surface></collision>
+  </gazebo>
+
+  <!-- ==================== GAZEBO TRACTION POD WHEEL FRICTION ==================== -->
+  <gazebo reference="mf_left_front_wheel_link">
+    <collision><surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="mf_left_rear_wheel_link">
+    <collision><surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="mf_right_front_wheel_link">
+    <collision><surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="mf_right_rear_wheel_link">
+    <collision><surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="mr_left_front_wheel_link">
+    <collision><surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="mr_left_rear_wheel_link">
+    <collision><surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="mr_right_front_wheel_link">
+    <collision><surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface></collision>
+  </gazebo>
+  <gazebo reference="mr_right_rear_wheel_link">
+    <collision><surface><friction><ode><mu>1.5</mu><mu2>1.5</mu2></ode></friction></surface></collision>
+  </gazebo>
+
+  <!-- ==================== ROS 2 CONTROL HARDWARE CONTRACT ==================== -->
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+
+    <!-- 4 Mecanum Drive Wheels -->
+    <joint name="fleft_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="frightwheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="bleft_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="bright_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+
+    <!-- 4 Vertical Prismatic Lift Columns -->
+    <joint name="front">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="back">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mf_pod_lift">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mr_pod_lift">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+
+    <!-- 8 Driven Traction Pod Rubber Wheels -->
+    <joint name="mf_left_front_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mf_left_rear_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mf_right_front_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mf_right_rear_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mr_left_front_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mr_left_rear_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mr_right_front_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="mr_right_rear_wheel">
+      <command_interface name="velocity" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find robocon27_br_control)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>

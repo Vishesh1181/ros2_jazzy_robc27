@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="robocon2027_arena">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>2 2 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <!-- Backup safety plane just below arena floor Z = 0.0 -->
+    <model name="safety_ground_plane">
+      <static>true</static>
+      <pose>0 0 -0.025 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal></plane></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Official Robocon 2027 Game Field (11.1 x 11.1 m, Ground Floor at Z = 0.000 m) -->
+    <model name="robocon2027_game_field">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="field_link">
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>package://robocon27_br_gazebo/meshes/robocon2027_arena.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.0</mu><mu2>1.0</mu2></ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>package://robocon27_br_gazebo/meshes/robocon2027_arena.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.72 0.76 0.80 1</ambient>
+            <diffuse>0.78 0.82 0.86 1</diffuse>
+            <specular>0.15 0.15 0.15 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
